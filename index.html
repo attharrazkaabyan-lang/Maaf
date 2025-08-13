@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pesan Untuk Adahh 💖</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        text-align: center;
+        background: url('background.jpg') no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        overflow-x: hidden;
+        padding-bottom: 200px; /* biar konten gak ketutup gif */
+    }
+    h1, p {
+        text-shadow: 2px 2px 4px black;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-top: 20px;
+    }
+    p {
+        font-size: 1.5em;
+        margin-top: 10px;
+        max-width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    /* GIF tunggal di tengah bawah */
+    .gif-fixed {
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 250px;
+        border-radius: 15px;
+        box-shadow: 0px 0px 15px white;
+        animation: bounce 2s infinite ease-in-out;
+        z-index: 999;
+    }
+    @keyframes bounce {
+        0%, 100% { transform: translate(-50%, 0); }
+        50% { transform: translate(-50%, -15px); }
+    }
+
+    /* Tombol WA */
+    .btn-wa {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 15px 25px;
+        font-size: 1.2em;
+        background: #25D366;
+        color: white;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: transform 0.2s ease-in-out;
+        animation: wiggle-btn 1.5s infinite ease-in-out;
+        z-index: 1000;
+    }
+    .btn-wa:hover {
+        transform: scale(1.1) rotate(3deg);
+    }
+    @keyframes wiggle-btn {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(3deg); }
+        75% { transform: rotate(-3deg); }
+    }
+
+    audio { display: none; }
+
+    /* Efek hati jatuh */
+    .heart {
+        position: fixed;
+        top: -50px;
+        font-size: 24px;
+        color: pink;
+        animation: fall linear forwards;
+        pointer-events: none;
+    }
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+    /* Efek bintang kelap-kelip */
+    .star {
+        position: fixed;
+        color: yellow;
+        font-size: 14px;
+        animation: twinkle 1s infinite alternate;
+        pointer-events: none;
+    }
+    @keyframes twinkle {
+        from { opacity: 0.2; }
+        to { opacity: 1; }
+    }
+
+    /* Mesin ketik */
+    .typewriter {
+        display: inline-block;
+        border-right: 2px solid white;
+    }
+</style>
+</head>
+<body>
+    <h1 class="typewriter" id="judul"></h1>
+    <p class="typewriter" id="pesan"></p>
+
+    <!-- GIF tetap di tengah bawah -->
+    <img class="gif-fixed" src="stiker4.gif" alt="GIF lucu">
+
+    <a class="btn-wa" href="https://wa.me/6285759000696?text=Hai%20aku%20udah%20maafin%20kamu%20😊" target="_blank">Balas ke WhatsApp 💬</a>
+
+    <audio autoplay loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Efek hati jatuh
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // Efek bintang kelap-kelip
+        function createStar() {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = '✨';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 2000);
+        }
+        setInterval(createStar, 500);
+
+        // Mesin ketik
+        const judulText = "🤗Maafin aku ya, Adahh ❤️";
+        const pesanText = "Kamu itu spesial banget, jangan marah lama-lama ya😇\nJangan cuek sama jutek pliss...\nKalo kamu mau marah nggak papa marah ajaa, jangan dipendam yahh\n asal kamu nggak cuekin akuu🥹\nKalo kamu mau cerita tinggal bilang aja yaa...\naku siap jadi pendengar kamu kok🥰\nSemangat terus, aku yakin kamu hebat Adahh! 💪💖";
+        
+        function typeWriterEffect(elementId, text, speed, callback) {
+            let index = 0;
+            const element = document.getElementById(elementId);
+            function type() {
+                if (index < text.length) {
+                    let char = text.charAt(index);
+                    if (char === "\n") {
+                        element.innerHTML += "<br>";
+                    } else {
+                        element.innerHTML += char;
+                    }
+                    index++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    setTimeout(callback, 1000);
+                }
+            }
+            type();
+        }
+
+        // Jalankan ketikan
+        typeWriterEffect("judul", judulText, 100, function() {
+            typeWriterEffect("pesan", pesanText, 50);
+        });
+    </script>
+</body>
+</html>
